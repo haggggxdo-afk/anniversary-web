@@ -1,0 +1,129 @@
+/* ====== BODY ====== */
+body {
+    margin: 0;
+    overflow: hidden;
+    background: linear-gradient(135deg, #cce9ff, #ffd6f0);
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* ====== ปุ่มวิ่งหนี ====== */
+#run-btn {
+    padding: 18px 32px;
+    background-color: #ff4d6d;
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.2s;
+    position: absolute;
+    z-index: 10;
+}
+
+/* ====== ซองจดหมาย ====== */
+#envelope {
+    position: relative;
+    width: 350px;
+    height: 220px;
+    perspective: 1200px;
+    display: none;
+    cursor: pointer;
+    z-index: 20;
+}
+
+/* ตัวซอง */
+#envelope-body {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #fffdf5; /* สีครีมอ่อน */
+    border-radius: 6px;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+    z-index: 1;
+    border: 1px solid #e9e2d7;
+}
+
+/* ฝาซอง */
+#envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: #ffccd5;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center;
+    transform: rotateX(0deg);
+    transition: transform 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    z-index: 3;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+}
+
+/* ====== กระดาษข้างใน ====== */
+#paper {
+    position: absolute;
+    width: 90%;
+    height: 80%;
+    left: 50%;
+    top: 50%;
+    transform: translateX(-50%) translateY(20px) scale(0.95);
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+    border: 1px solid #e9e2d7;
+    background: #fffdf5; /* สีครีมอ่อน */
+    opacity: 0;
+    z-index: 2;
+    padding: 25px 30px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 1.3s cubic-bezier(0.23, 1, 0.32, 1), opacity 1s ease-in-out;
+
+    /* ลายเส้นเล็ก ๆ เพิ่ม texture */
+    background-image:
+        linear-gradient(90deg, rgba(255,255,255,0.4) 0%, transparent 80%),
+        linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 32px;
+}
+
+/* เนื้อหากระดาษ */
+.paper-inner {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    line-height: 1.55;
+    font-size: 16px;
+    color: #333;
+}
+
+/* ====== ซองสั่น ====== */
+.envelope-shake {
+    animation: shake 0.6s ease-in-out;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0px) rotate(0deg);}
+    20% { transform: translateX(-8px) rotate(-5deg);}
+    40% { transform: translateX(8px) rotate(5deg);}
+    60% { transform: translateX(-6px) rotate(-3deg);}
+    80% { transform: translateX(6px) rotate(3deg);}
+    100% { transform: translateX(0px) rotate(0deg);}
+}
+
+/* ====== เอฟเฟกต์หัวใจลอยขึ้น ====== */
+.floating-heart {
+    position: absolute;
+    color: rgba(255, 0, 80, 0.7);
+    font-size: 20px;
+    animation: floatUp 2s linear forwards;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-80px); opacity: 0; }
+}
